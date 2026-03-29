@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Folder informativo sobre o Dia Internacional da Síndrome de Down, promovendo inclusão, respeito e o valor da diversidade.">
+    <title>Folder - Dia Internacional da Síndrome de Down</title>
+    <style>
+        /* Tipografia Moderna e Acessível */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            /* Cores Inspiradas nas Campanhas de Conscientização */
+            --blue: #0A369D;         /* Azul Profundo */
+            --light-blue: #4472CA;   /* Azul Acolhedor */
+            --yellow: #FFC300;       /* Amarelo Ouro - Cor da Síndrome de Down */
+            --light-yellow: #FFDE59; /* Amarelo Vibrante */
+            --text-dark: #1F2937;    /* Contraste Forte para Leitura */
+            --text-light: #4B5563;
+            --bg-color: #F9FAFB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #E2E8F0; /* Fundo tela fora do papel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            padding: 20px;
+        }
+
+        /* Configuração do Papel A4 / Cartaz */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #FFFFFF;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            background-image: radial-gradient(circle at top right, rgba(255, 195, 0, 0.05) 0%, transparent 60%),
+                              radial-gradient(circle at bottom left, rgba(10, 54, 157, 0.05) 0%, transparent 60%);
+            border-radius: 4px;
+        }
+
+        /* Formatação Específica para Impressão Perfeita */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+            }
+            .a4-page {
+                box-shadow: none;
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+                border-radius: 0;
+                page-break-after: always;
+            }
+            .print-btn-container {
+                display: none !important;
+            }
+            @page {
+                margin: 0;
+                size: A4 portrait;
+            }
+        }
+
+        /* Cabeçalho de Impacto (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--light-blue) 100%);
+            color: white;
+            padding: 45px 35px;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            padding-bottom: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(white 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 span.highlight {
+            color: var(--yellow);
+        }
+
+        .hero h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            background: var(--yellow);
+            color: var(--blue);
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 30px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            letter-spacing: 0.5px;
+        }
+
+        /* Estrutura de Conteúdo (Grid Layout) */
+        .content {
+            padding: 15px 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding-bottom: 100px; /* Espaço para o rodapé */
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border-top: 5px solid var(--blue);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-yellow {
+            border-top: 5px solid var(--yellow);
+        }
+
+        /* Seção Larga (Ocupa as 2 Colunas) */
+        .section-full {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: rgba(255, 195, 0, 0.08); /* Fundo amarelado suave */
+            border-top: 5px solid var(--yellow);
+            border-left: 5px solid var(--blue);
+        }
+
+        .section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--blue);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-full h3 {
+            font-size: 24px;
+        }
+
+        .section p {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .section-full p {
+            font-size: 15.5px;
+        }
+
+        /* Ícones Customizados */
+        .icon-circle {
+            width: 38px;
+            height: 38px;
+            background: var(--light-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .icon-yellow { background: var(--yellow); color: var(--blue); }
+
+        ul { list-style-type: none; }
+
+        ul li {
+            font-size: 14px;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 22px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        ul li::before {
+            content: "✦";
+            color: var(--yellow);
+            font-size: 16px;
+            position: absolute;
+            left: 0;
+            top: 0px;
+        }
+
+        /* Tratamento de Imagens */
+        .image-box {
+            width: 100%;
+            height: 170px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Imagem Lateral (Coração) */
+        .image-box-side {
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border: 6px solid white;
+            background: white;
+        }
+        .image-box-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Frase de Impacto */
+        .quote-container {
+            grid-column: 1 / -1;
+            background: var(--blue);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(10, 54, 157, 0.25);
+            margin-top: 5px;
+        }
+
+        .quote-container::before {
+            content: "“";
+            font-family: 'Montserrat', sans-serif;
+            font-size: 90px;
+            color: rgba(255, 195, 0, 0.4);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .quote-container p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+
+        /* Rodapé / Assinatura */
+        .footer {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(135deg, var(--text-dark) 0%, #111827 100%);
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            clip-path: polygon(0 25%, 100% 0, 100% 100%, 0 100%);
+            padding-top: 35px;
+        }
+
+        .footer .team-name {
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer .team-name span.edit-hint {
+            color: var(--yellow);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Botão de Impressão (Não sai na impressão) */
+        .print-btn-container {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+        .btn-print {
+            background: var(--yellow);
+            color: var(--blue);
+            border: none;
+            padding: 18px 30px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 195, 0, 0.4);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-print:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 195, 0, 0.5);
+            background: #FFD033;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão Fixo para Imprimir -->
+    <div class="print-btn-container">
+        <button class="btn-print" onclick="window.print()">🖨️ IMPRIMIR CARTAZ</button>
+    </div>
+
+    <!-- Página A4 - Cartaz -->
+    <div class="a4-page">
+        
+        <!-- Cabeçalho (Título Chamativo) -->
+        <header class="hero">
+            <h1>MUITO ALÉM DOS <span class="highlight">CROMOSSOMOS</span></h1>
+            <h2>21 de Março • Dia Internacional da Síndrome de Down</h2>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="content">
+            
+            <!-- Breve Explicação -->
+            <section class="section section-full">
+                <!-- Imagem Coração Aquarela -->
+                <div class="image-box-side">
+                    <img src="inclusion_heart.png" alt="Coração em Aquarela representando a diversidade e inclusão">
+                </div>
+                <div>
+                    <h3>
+                        <div class="icon-circle icon-yellow">❤️</div>
+                        O que é a Síndrome de Down?
+                    </h3>
+                    <p>
+                        A Síndrome de Down não é uma doença. É uma <strong>condição genética natural</strong> causada pela presença de três cromossomos 21 em todas ou na maior parte das células de um indivíduo (Trissomia do 21). Essa característica determina ritmos de desenvolvimento peculiares e alguns traços físicos específicos, <strong>mas de forma alguma define quem a pessoa é, seus sonhos ou a sua genialidade.</strong> Cada indivíduo é único e capaz!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Importância da Inclusão -->
+            <section class="section section-yellow">
+                 <h3>
+                    <div class="icon-circle">🤝</div>
+                    Importância da Inclusão Social
+                </h3>
+                <p>
+                    A verdadeira inclusão ocorre quando a sociedade reconhece, apoia e celebra o potencial de cada pessoa. Pessoas com Síndrome de Down estudam, trabalham, namoram, moram sozinhas e enriquecem o mundo maravilhosamente.<br><br>
+                    <strong>A barreira mais limitante não é a genética, e sim o preconceito.</strong> Conviver com a diversidade nos ensina empatia e nos torna mais fortes como comunidade.
+                </p>
+            </section>
+
+            <!-- O Significado das Meias Trocadas -->
+            <section class="section">
+                <!-- Imagem Meias Trocadas -->
+                <div class="image-box">
+                    <img src="mismatched_socks.png" alt="Ilustração em Aquarela das Meias Trocadas coloridas no varal">
+                </div>
+                <h3>
+                    <div class="icon-circle icon-yellow">🧦</div>
+                    O Significado das Meias Trocadas
+                </h3>
+                <p>
+                    A campanha <em>"Lots of Socks"</em> convida o mundo a usar <strong>meias desiguais no dia 21 de março.</strong> Mas por quê?<br>
+                    Porque, ao microscópio, os cromossomos lembram meias enroladas! Vestir meias coloridas, brilhantes e desiguais é uma forma alegre e visível de lembrar que <strong>podemos ser muito diferentes por fora, mas todos fazemos parte do mesmo par: a humanidade.</strong>
+                </p>
+            </section>
+
+            <!-- Dados e Curiosidades -->
+            <section class="section section-yellow">
+                <h3>
+                    <div class="icon-circle">💡</div>
+                    Dados e Curiosidades
+                </h3>
+                <ul>
+                    <li>A incidência estimada é de <strong>1 em cada 700 nascimentos</strong> no mundo todo.</li>
+                    <li>O dia <strong>21/03</strong> não foi escolhido ao acaso! "21" representa o cromossomo, e "03" representa a trissomia (3 cópias).</li>
+                    <li>O acolhimento familiar amoroso e a <strong>estimulação precoce</strong> são as verdadeiras chaves que abrem as portas para uma vida plena e autônoma.</li>
+                </ul>
+            </section>
+            
+            <!-- Frase Curta / Hashtag -->
+             <section class="section" style="border: none; background: rgba(10, 54, 157, 0.04); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <h3 style="color: var(--blue); font-size: 26px; margin: 0; font-weight: 900;">#InclusãoNaPrática</h3>
+                <p style="text-align: center; margin-top: 8px; font-weight: 700; color: var(--text-dark);">
+                    "Foque na minha capacidade, não na minha deficiência."
+                </p>
+            </section>
+
+            <!-- Frase de Impacto Principal -->
+            <div class="quote-container">
+                <p>"A inclusão não é sobre trazer as pessoas para caberem em um molde que já existe, mas sim criar juntos um espaço vital onde todos caibam e brilhem."</p>
+            </div>
+
+        </main>
+
+        <!-- Rodapé da Equipe -->
+        <footer class="footer">
+            <div class="team-name">
+                <span style="font-size: 22px;">🎓</span>
+                Criado por: 
+                <span class="edit-hint">(abra no bloco de notas para editar)</span>
+            </div>
+            <div style="font-size: 12px; opacity: 0.7; text-align: right;">
+                Trabalho Escolar/Acadêmico<br>Conscientização • Respeito
+            </div>
+        </footer>
+        
+    </div>
+</body>
+</html>
